@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Jardim Encantado Catálogo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #faf5e9;
+        --bg-soft: #f3ecd9;
+        --surface: #fffdf6;
+        --surface-2: #f7efdb;
+        --ink: #2f3a2a;
+        --muted: #67755e;
+        --line: #e2d9bf;
+        --leaf: #4e7a45;
+        --leaf-deep: #33512c;
+        --leaf-soft: #dcead2;
+        --sage: #a9c6a4;
+        --blush: #f2c4ce;
+        --rose: #c05f78;
+        --lilac: #d8c6ee;
+        --sky: #bcd9e8;
+        --cream-chip: #f6ecd4;
+        --shadow: 0 10px 30px rgba(62, 84, 52, .12);
+        --shadow-sm: 0 3px 10px rgba(62, 84, 52, .10);
+        --radius: 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141f16;
+          --bg-soft: #1a291d;
+          --surface: #1e2e21;
+          --surface-2: #243626;
+          --ink: #eef4e3;
+          --muted: #a9bba0;
+          --line: #35482f;
+          --leaf: #8fc48a;
+          --leaf-deep: #b7ddb0;
+          --leaf-soft: #2c452c;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+          --shadow-sm: 0 3px 10px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Nunito", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { display: block; max-width: 100%; }
+      button { font: inherit; cursor: pointer; }
+      button, [role="button"], input { min-height: 2.25rem; }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+      h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; line-height: 1.15; margin: 0; }
+      section { padding: 56px 0 8px; }
+      .sec-head { max-width: 640px; margin-bottom: 26px; }
+      .sec-head h2 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); font-weight: 700; }
+      .sec-head p { color: var(--muted); margin: 10px 0 0; }
+
+      /* Aviso de apresentação */
+      .notice {
+        background: var(--leaf-deep);
+        color: #f6ecd4;
+        text-align: center;
+        font-size: .86rem;
+        font-weight: 700;
+        letter-spacing: .01em;
+        padding: 9px 16px;
+      }
+      @media (prefers-color-scheme: dark) { .notice { background: #0d150e; color: var(--leaf-soft); } }
+
+      /* Navegação */
+      .nav {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 90%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-in { display: flex; align-items: center; gap: 6px; padding: 10px 0; }
+      @media (max-width: 700px) {
+        .nav-in { flex-wrap: wrap; }
+        .nav a { padding: 8px 10px; font-size: .9rem; }
+      }
+      .nav a {
+        color: var(--ink); text-decoration: none; font-weight: 700; font-size: .95rem;
+        padding: 9px 14px; border-radius: 999px; white-space: nowrap; min-height: 2.25rem;
+        display: inline-flex; align-items: center;
+      }
+      .nav a:hover { background: var(--surface-2); }
+      .nav .spacer { flex: 1; }
+      .nav-list-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--leaf); color: #fff; border: 0; border-radius: 999px;
+        font-weight: 800; padding: 9px 18px; white-space: nowrap;
+      }
+      @media (prefers-color-scheme: dark) { .nav-list-btn { color: #14240f; } }
+      .nav-list-btn .count {
+        background: #fff; color: var(--leaf-deep); border-radius: 999px;
+        min-width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;
+        font-size: .82rem; padding: 0 6px;
+      }
+
+      /* Hero */
+      .hero { padding: 34px 0 6px; }
+      .hero-grid { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: center; }
+      @media (min-width: 920px) { .hero-grid { grid-template-columns: 1fr 1.15fr; gap: 44px; } }
+      .hero-chip {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--leaf-soft); color: var(--leaf-deep);
+        font-weight: 800; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase;
+        padding: 7px 14px; border-radius: 999px;
+      }
+      .hero h1 { font-size: clamp(2.6rem, 8vw, 4.2rem); font-weight: 700; margin: 18px 0 6px; }
+      .hero h1 em { font-style: italic; color: var(--leaf); }
+      .hero .sub { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: clamp(1.15rem, 3vw, 1.4rem); color: var(--rose); margin: 0 0 14px; }
+      .hero p.lead { color: var(--muted); font-size: 1.06rem; margin: 0 0 24px; max-width: 46ch; }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border-radius: 999px; font-weight: 800; text-decoration: none; border: 0;
+        padding: 12px 24px; min-height: 3rem; font-size: 1rem;
+      }
+      .btn-primary { background: var(--leaf); color: #fff; box-shadow: var(--shadow-sm); }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #14240f; } }
+      .btn-ghost { background: var(--surface); color: var(--leaf-deep); border: 1.5px solid var(--leaf); }
+      .hero-fig { position: relative; }
+      .hero-fig img { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; box-shadow: var(--shadow); aspect-ratio: 4 / 3; }
+      .fig-badge {
+        position: absolute; left: 14px; bottom: 14px;
+        background: rgba(20, 28, 16, .78); color: #f6ecd4;
+        font-size: .78rem; font-weight: 800; letter-spacing: .03em;
+        padding: 7px 13px; border-radius: 999px; backdrop-filter: blur(4px);
+      }
+      .hero-stats { display: flex; gap: 26px; margin-top: 28px; flex-wrap: wrap; }
+      .hero-stats div strong { font-family: "Playfair Display", Georgia, serif; font-size: 1.5rem; display: block; color: var(--leaf-deep); }
+      .hero-stats div span { color: var(--muted); font-size: .88rem; font-weight: 700; }
+
+      /* Categorias */
+      .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      @media (min-width: 720px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } }
+      @media (min-width: 1020px) { .cat-grid { grid-template-columns: repeat(6, 1fr); } }
+      .cat-tile {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px 14px 16px; text-align: center; box-shadow: var(--shadow-sm);
+        display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%;
+        color: var(--ink); transition: transform .18s ease, border-color .18s ease;
+      }
+      .cat-tile:hover { transform: translateY(-3px); border-color: var(--sage); }
+      .cat-tile .ic {
+        width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+        background: var(--surface-2); color: var(--leaf);
+      }
+      .cat-tile strong { font-size: .98rem; line-height: 1.25; }
+      .cat-tile span { color: var(--muted); font-size: .82rem; font-weight: 700; }
+
+      /* Busca e filtros */
+      .toolbar { display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
+      @media (min-width: 760px) { .toolbar { flex-direction: row; align-items: center; } }
+      .search { position: relative; flex: 0 0 auto; }
+      @media (min-width: 760px) { .search { width: 300px; } }
+      .search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+      .search input {
+        width: 100%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 11px 16px 11px 42px; font: inherit; min-height: 3rem;
+      }
+      .search input:focus { outline: 2px solid var(--sage); outline-offset: 1px; border-color: var(--sage); }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: .9rem; min-height: 2.5rem;
+      }
+      .chip[aria-pressed="true"] { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+      @media (prefers-color-scheme: dark) { .chip[aria-pressed="true"] { color: #14240f; } }
+
+      /* Grade de produtos */
+      .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+      @media (min-width: 1020px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      }
+      .card-fig { position: relative; }
+      .card-fig img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+      .card-fig .fig-badge { left: 10px; bottom: 10px; font-size: .7rem; padding: 5px 10px; }
+      .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+      .card-cat { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--rose); }
+      .card h3 { font-size: 1.12rem; font-weight: 600; }
+      .card p { color: var(--muted); font-size: .9rem; margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .card .unit { font-size: .8rem; font-weight: 800; color: var(--leaf-deep); }
+      .card-foot { margin-top: auto; padding-top: 10px; }
+      .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+      .price { font-family: "Playfair Display", Georgia, serif; font-size: 1.55rem; font-weight: 700; color: var(--leaf-deep); }
+      .price-note { font-size: .74rem; color: var(--muted); font-weight: 700; }
+      .ref { font-size: .72rem; color: var(--muted); font-weight: 700; margin-left: auto; }
+      @media (max-width: 560px) {
+        .price { font-size: 1.32rem; white-space: nowrap; }
+        .price-row { flex-wrap: wrap; row-gap: 2px; }
+        .price-note { display: none; }
+        .ref { margin-left: 0; flex-basis: 100%; }
+        .card-body { padding: 12px 13px 14px; }
+      }
+      .add-btn {
+        width: 100%; background: var(--leaf); color: #fff; border: 0; border-radius: 12px;
+        font-weight: 800; padding: 11px 12px; min-height: 2.9rem;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      @media (prefers-color-scheme: dark) { .add-btn { color: #14240f; } }
+      .stepper { display: flex; align-items: center; justify-content: space-between; background: var(--surface-2); border: 1.5px solid var(--leaf); border-radius: 12px; padding: 4px; min-height: 2.9rem; }
+      .stepper button {
+        width: 40px; height: 40px; border-radius: 9px; border: 0; background: var(--surface);
+        color: var(--leaf-deep); font-size: 1.25rem; font-weight: 800; line-height: 1;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .stepper .qty { font-weight: 800; font-size: 1.05rem; }
+      .stepper .qty small { display: block; font-size: .68rem; color: var(--muted); font-weight: 700; text-align: center; }
+      .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 44px 16px; background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); }
+      .empty strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 1.3rem; color: var(--ink); margin-bottom: 6px; }
+
+      /* O tema */
+      .tema-grid { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: start; }
+      @media (min-width: 920px) { .tema-grid { grid-template-columns: 1.1fr 1fr; gap: 40px; } }
+      .tema-fig { position: relative; }
+      .tema-fig img { border-radius: 28px; box-shadow: var(--shadow); width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+      .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 24px; }
+      @media (min-width: 560px) { .swatches { grid-template-columns: repeat(6, 1fr); } }
+      .swatch .cor { height: 58px; border-radius: 14px; border: 1px solid rgba(0,0,0,.06); }
+      .swatch span { display: block; font-size: .78rem; font-weight: 800; margin-top: 6px; text-align: center; color: var(--muted); }
+      .insp { display: grid; grid-template-columns: 1fr; gap: 10px; }
+      @media (min-width: 560px) { .insp { grid-template-columns: 1fr 1fr; } }
+      .insp div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; }
+      .insp strong { display: block; font-size: .95rem; }
+      .insp span { color: var(--muted); font-size: .86rem; }
+
+      /* Como pedir */
+      .steps { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm); }
+      .step .num {
+        font-family: "Playfair Display", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--blush);
+        -webkit-text-stroke: 1px var(--rose); display: block; margin-bottom: 8px;
+      }
+      .step h3 { font-size: 1.15rem; margin-bottom: 6px; }
+      .step p { color: var(--muted); margin: 0; font-size: .94rem; }
+
+      /* Motivos */
+      .motivos { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      @media (min-width: 640px) { .motivos { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 1020px) { .motivos { grid-template-columns: repeat(3, 1fr); } }
+      .motivo { display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm); }
+      .motivo .ic { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 14px; background: var(--leaf-soft); color: var(--leaf-deep); display: flex; align-items: center; justify-content: center; }
+      .motivo h3 { font-size: 1.05rem; margin-bottom: 4px; }
+      .motivo p { color: var(--muted); margin: 0; font-size: .9rem; }
+
+      /* Depoimentos */
+      .deps { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      @media (min-width: 820px) { .deps { grid-template-columns: repeat(3, 1fr); } }
+      .dep { background: var(--surface-2); border-radius: var(--radius); padding: 22px; position: relative; }
+      .dep::before { content: "“"; font-family: "Playfair Display", Georgia, serif; font-size: 3.2rem; color: var(--rose); position: absolute; top: 2px; left: 16px; opacity: .55; }
+      .dep p { margin: 26px 0 14px; font-size: .96rem; }
+      .dep strong { display: block; }
+      .dep span { color: var(--muted); font-size: .85rem; font-weight: 700; }
+      .fineprint { color: var(--muted); font-size: .82rem; margin-top: 12px; }
+
+      /* Contato */
+      .contato { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      @media (min-width: 640px) { .contato { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 1020px) { .contato { grid-template-columns: repeat(4, 1fr); } }
+      .contato div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm); }
+      .contato .ic { color: var(--leaf); margin-bottom: 8px; }
+      .contato strong { display: block; margin-bottom: 2px; }
+      .contato span { color: var(--muted); font-size: .92rem; }
+      .contato .todo { display: inline-block; margin-top: 8px; font-size: .76rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--rose); border: 1.5px dashed var(--blush); padding: 4px 10px; border-radius: 999px; }
+
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 26px 0 110px; }
+      footer p { color: var(--muted); font-size: .88rem; margin: 4px 0; text-align: center; }
+      footer .brand { font-family: "Playfair Display", Georgia, serif; font-size: 1.2rem; color: var(--ink); font-weight: 700; }
+
+      /* Barra da lista */
+      .bar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+        transform: translateY(110%); transition: transform .25s ease;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      }
+      .bar.show { transform: translateY(0); }
+      .bar-in {
+        max-width: 720px; margin: 0 auto; background: var(--leaf-deep); color: #f6ecd4;
+        border-radius: 18px; box-shadow: var(--shadow); padding: 12px 14px;
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      }
+      @media (prefers-color-scheme: dark) { .bar-in { background: #22381f; } }
+      .bar-in .info { flex: 1; min-width: 130px; }
+      .bar-in .info strong { display: block; font-size: 1.02rem; }
+      .bar-in .info span { font-size: .82rem; opacity: .85; font-weight: 700; }
+      .bar-in button { border-radius: 12px; font-weight: 800; padding: 10px 16px; border: 0; min-height: 2.75rem; }
+      .bar-in .ver { background: #f6ecd4; color: #33512c; }
+      .bar-in .copiar { background: transparent; color: #f6ecd4; border: 1.5px solid rgba(246,236,212,.55); }
+
+      /* Painel da lista */
+      .overlay {
+        position: fixed; inset: 0; z-index: 60; background: rgba(18, 26, 14, .55);
+        opacity: 0; pointer-events: none; transition: opacity .22s ease;
+      }
+      .overlay.open { opacity: 1; pointer-events: auto; }
+      .sheet {
+        position: fixed; z-index: 61; background: var(--surface); color: var(--ink);
+        left: 0; right: 0; bottom: 0; max-height: 86vh; border-radius: 24px 24px 0 0;
+        transform: translateY(105%); transition: transform .28s ease;
+        display: flex; flex-direction: column; box-shadow: var(--shadow);
+      }
+      @media (min-width: 760px) {
+        .sheet { left: auto; top: 0; bottom: 0; width: 430px; max-height: none; border-radius: 0; transform: translateX(105%); }
+        .sheet.open { transform: translateX(0); }
+      }
+      .sheet.open { transform: translateY(0); }
+      @media (min-width: 760px) { .sheet.open { transform: translateX(0); } }
+      .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 10px; }
+      .sheet-head h2 { font-size: 1.45rem; }
+      .sheet-head button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: 1.1rem; }
+      .sheet-items { overflow-y: auto; padding: 6px 20px; flex: 1; }
+      .sheet-empty { text-align: center; color: var(--muted); padding: 36px 10px; }
+      .li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: center; }
+      .li img { width: 62px; height: 62px; border-radius: 12px; object-fit: cover; flex: 0 0 auto; }
+      .li .li-info { flex: 1; min-width: 0; }
+      .li .li-info strong { display: block; font-size: .95rem; line-height: 1.3; }
+      .li .li-info span { color: var(--muted); font-size: .82rem; font-weight: 700; }
+      .li .stepper { min-height: 2.5rem; padding: 2px; }
+      .li .stepper button { width: 34px; height: 34px; font-size: 1.05rem; }
+      .li .stepper .qty { padding: 0 8px; font-size: .95rem; }
+      .sheet-foot { padding: 16px 20px calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+      .total-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+      .total-row span { font-weight: 800; color: var(--muted); }
+      .total-row strong { font-family: "Playfair Display", Georgia, serif; font-size: 1.6rem; color: var(--leaf-deep); }
+      .sheet-actions { display: flex; gap: 10px; }
+      .sheet-actions .btn { flex: 1; }
+      .btn-clear { background: transparent; border: 1.5px solid var(--line); color: var(--muted); border-radius: 999px; font-weight: 800; padding: 12px 16px; min-height: 3rem; }
+
+      /* Toast */
+      .toast {
+        position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 16px); z-index: 70;
+        background: var(--ink); color: var(--bg); font-weight: 800; font-size: .92rem;
+        padding: 11px 20px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+        box-shadow: var(--shadow); max-width: calc(100vw - 32px); text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition: none !important; animation: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="notice">Catálogo de apresentação — produtos, preços e imagens fictícios, só para demonstração</div>
+
+    <nav class="nav">
+      <div class="wrap nav-in">
+        <a href="#categorias">Categorias</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#tema">O tema</a>
+        <a href="#como-pedir">Como pedir</a>
+        <a href="#contato">Contato</a>
+        <span class="spacer"></span>
+        <button type="button" class="nav-list-btn" id="navListBtn">
+          Minha lista <span class="count" id="navCount">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="hero-chip">Artigos de festa · Coleção temática</span>
+          <h1>Jardim <em>Encantado</em></h1>
+          <p class="sub">Catálogo de artigos de festa</p>
+          <p class="lead">Flores artificiais, borboletas, cogumelos decorativos, casinhas de fada e luzes suspensas: tudo pra montar uma festa de conto de fadas, da mesa do bolo à lembrancinha.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#produtos">Ver os produtos</a>
+            <a class="btn btn-ghost" href="#tema">Conhecer o tema</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>6</strong><span>categorias</span></div>
+            <div><strong>12</strong><span>itens no catálogo</span></div>
+            <div><strong>R$ 2,00</strong><span>preço de apresentação</span></div>
+          </div>
+        </div>
+        <figure class="hero-fig" style="margin:0">
+          <img src="assets/img-01.webp" alt="Ilustração em aquarela de uma festa no jardim encantado: arco de balões pastel, casinha de fada, cogumelos gigantes, mesa de doces com bolo e luzes suspensas" />
+          <span class="fig-badge">Imagem ilustrativa</span>
+        </figure>
+      </div>
+    </header>
+
+    <main>
+      <section id="categorias">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Compre por categoria</h2>
+            <p>Do cenário à lembrancinha, cada categoria completa um pedaço do jardim.</p>
+          </div>
+          <div class="cat-grid" id="catGrid"></div>
+        </div>
+      </section>
+
+      <section id="produtos">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Produtos do jardim</h2>
+            <p>Monte sua lista de interesse e copie o pedido pronto pra enviar. Todos os itens estão com preço de apresentação de R$ 2,00.</p>
+          </div>
+          <div class="toolbar">
+            <label class="search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+              <input type="search" id="searchInput" placeholder="Buscar no catálogo…" aria-label="Buscar produtos" />
+            </label>
+            <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+          </div>
+          <div class="grid" id="grid"></div>
+        </div>
+      </section>
+
+      <section id="tema">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>O tema: um jardim de conto de fadas</h2>
+            <p>A festa entra num universo de contos de fadas, jardins floridos e luzinhas ao entardecer — delicada, fotogênica e fácil de combinar.</p>
+          </div>
+          <div class="tema-grid">
+            <figure class="tema-fig" style="margin:0">
+              <img src="assets/img-02.webp" alt="Ilustração em aquarela de um jardim ao entardecer com luzes suspensas, flores e lanternas" />
+              <span class="fig-badge">Imagem ilustrativa</span>
+            </figure>
+            <div>
+              <h3 style="font-size:1.25rem; margin-bottom:4px">Paleta que combina com a proposta</h3>
+              <div class="swatches">
+                <div class="swatch"><div class="cor" style="background:#b7c9a8"></div><span>Verde sálvia</span></div>
+                <div class="swatch"><div class="cor" style="background:#7fa36b"></div><span>Verde folha</span></div>
+                <div class="swatch"><div class="cor" style="background:#f2c4ce"></div><span>Rosa blush</span></div>
+                <div class="swatch"><div class="cor" style="background:#d8c6ee"></div><span>Lilás</span></div>
+                <div class="swatch"><div class="cor" style="background:#f6ecd4"></div><span>Creme</span></div>
+                <div class="swatch"><div class="cor" style="background:#bcd9e8"></div><span>Azul suave</span></div>
+              </div>
+              <h3 style="font-size:1.25rem; margin-bottom:12px">Inspirações pra explorar</h3>
+              <div class="insp">
+                <div><strong>Mesa mágica no jardim</strong><span>Cogumelos, flores e tons pastel.</span></div>
+                <div><strong>Jardim das fadas</strong><span>Casinha, balões e flores gigantes.</span></div>
+                <div><strong>Bosque encantado</strong><span>Verde, lilás, rosa e elementos naturais.</span></div>
+                <div><strong>Floresta mágica</strong><span>Cogumelos, troncos e pequenos detalhes.</span></div>
+                <div><strong>Jardim pastel</strong><span>Decoração colorida e cenográfica.</span></div>
+                <div><strong>Jardim iluminado</strong><span>Verde natural, flores e luzes suspensas.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="como-pedir">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Como pedir</h2>
+            <p>Três passos e o pedido sai pronto do catálogo.</p>
+          </div>
+          <div class="steps">
+            <div class="step"><span class="num">1</span><h3>Escolha os itens</h3><p>Navegue pelas categorias ou busque pelo nome e adicione tudo que combina com a sua festa.</p></div>
+            <div class="step"><span class="num">2</span><h3>Monte sua lista</h3><p>Ajuste as quantidades na lista de interesse e confira o total estimado do pedido.</p></div>
+            <div class="step"><span class="num">3</span><h3>Copie e envie</h3><p>Copie a lista pronta e envie pra loja pelo canal de atendimento pra fechar o pedido.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="motivos">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Por que montar sua festa com esse tema</h2>
+          </div>
+          <div class="motivos">
+            <div class="motivo">
+              <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8c1.2 1.6 1.2 3.4 0 5-1.2-1.6-1.2-3.4 0-5Z"/><path d="M21.2 12c-1.6 1.2-3.4 1.2-5 0 1.6-1.2 3.4-1.2 5 0Z"/><path d="M12 21.2c-1.2-1.6-1.2-3.4 0-5 1.2 1.6 1.2 3.4 0 5Z"/><path d="M2.8 12c1.6-1.2 3.4-1.2 5 0-1.6 1.2-3.4 1.2-5 0Z"/></svg></span>
+              <div><h3>Tema completo num só lugar</h3><p>Decoração, mesa, adereços e lembrancinhas na mesma linguagem visual, sem garimpar em várias lojas.</p></div>
+            </div>
+            <div class="motivo">
+              <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="1.3" fill="currentColor" stroke="none"/><path d="M12 21a2.6 2.6 0 0 1-2.6-2.6c0-1 .8-1.6 1.6-2.1.8-.5 1.4-1 1.4-2"/></svg></span>
+              <div><h3>Paleta que combina entre si</h3><p>Verde sálvia, rosa blush, lilás, creme e azul suave: qualquer item conversa com os outros.</p></div>
+            </div>
+            <div class="motivo">
+              <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8.2v7.6a2 2 0 0 1-1 1.73l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 15.8V8.2a2 2 0 0 1 1-1.73l7-4a2 2 0 0 1 2 0l7 4a2 2 0 0 1 1 1.73Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+              <div><h3>Kits prontos por categoria</h3><p>Kit de mesa, kit de balões e kit de adereços pensados pra resolver a festa sem sobrar nem faltar peça.</p></div>
+            </div>
+            <div class="motivo">
+              <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span>
+              <div><h3>Unidade ou pacote, você escolhe</h3><p>Itens avulsos pra completar o que já tem e pacotes fechados pra quem quer praticidade.</p></div>
+            </div>
+            <div class="motivo">
+              <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M5 21v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M5 17c1.5 1.2 3-1 4.5 0s3-1 4.5 0 3-1 5 0"/><path d="M12 13V9"/><path d="M12 5.5a1.6 1.6 0 1 0 0 .01"/></svg></span>
+              <div><h3>Da mesa do bolo à lembrancinha</h3><p>O mesmo tema aparece no topo de bolo, nos descartáveis e no saquinho que o convidado leva pra casa.</p></div>
+            </div>
+            <div class="motivo">
+              <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3Z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/></svg></span>
+              <div><h3>Novidades a cada temporada</h3><p>Novos personagens, cores e peças entram no jardim ao longo do ano pra festa nunca se repetir.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="depoimentos">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Quem já entrou no jardim</h2>
+          </div>
+          <div class="deps">
+            <div class="dep"><p>Montei o aniversário da minha filha inteirinho com o tema e ficou igualzinho às inspirações. As cores combinam de um jeito que facilita demais a montagem.</p><strong>Mariana S.</strong><span>Aniversário infantil</span></div>
+            <div class="dep"><p>Sou decoradora e o kit de mesa salvou minha produção: prato, copo e guardanapo na mesma estampa, sem precisar garimpar em cinco lojas diferentes.</p><strong>Carla M.</strong><span>Decoradora de festas</span></div>
+            <div class="dep"><p>O varal de luzes no fim da tarde mudou a festa. Todo mundo perguntou onde eu tinha comprado — virou o cenário das fotos.</p><strong>Juliana R.</strong><span>Chá de bebê</span></div>
+          </div>
+          <p class="fineprint">Depoimentos ilustrativos, escritos para esta apresentação.</p>
+        </div>
+      </section>
+
+      <section id="contato">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Fale com a loja</h2>
+            <p>Canais de atendimento do catálogo.</p>
+          </div>
+          <div class="contato">
+            <div>
+              <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg></span>
+              <strong>WhatsApp</strong><span>Atendimento e pedidos</span>
+              <span class="todo">Número a preencher</span>
+            </div>
+            <div>
+              <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+              <strong>Instagram</strong><span>Inspirações e novidades</span>
+              <span class="todo">Perfil a preencher</span>
+            </div>
+            <div>
+              <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg></span>
+              <strong>E-mail</strong><span>Orçamentos e parcerias</span>
+              <span class="todo">E-mail a preencher</span>
+            </div>
+            <div>
+              <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.4c0 5.2-8 11.1-8 11.1s-8-5.9-8-11.1a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10.2" r="3"/></svg></span>
+              <strong>Endereço</strong><span>Loja e retirada</span>
+              <span class="todo">Endereço a preencher</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p class="brand">Jardim Encantado</p>
+        <p>Catálogo de apresentação de artigos de festa — tema Jardim Encantado.</p>
+        <p>Produtos, preços (R$ 2,00) e imagens são fictícios e servem apenas para demonstração do catálogo.</p>
+      </div>
+    </footer>
+
+    <div class="bar" id="bar" aria-hidden="true">
+      <div class="bar-in">
+        <div class="info">
+          <strong id="barTotal">R$ 0,00</strong>
+          <span id="barCount">0 itens na lista</span>
+        </div>
+        <button type="button" class="copiar" id="barCopy">Copiar lista</button>
+        <button type="button" class="ver" id="barOpen">Ver lista</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <aside class="sheet" id="sheet" aria-label="Minha lista de interesse">
+      <div class="sheet-head">
+        <h2>Minha lista</h2>
+        <button type="button" id="sheetClose" aria-label="Fechar lista">✕</button>
+      </div>
+      <div class="sheet-items" id="sheetItems"></div>
+      <div class="sheet-foot">
+        <div class="total-row"><span>Total estimado</span><strong id="sheetTotal">R$ 0,00</strong></div>
+        <div class="sheet-actions">
+          <button type="button" class="btn-clear" id="sheetClear">Limpar</button>
+          <button type="button" class="btn btn-primary" id="sheetCopy">Copiar pedido</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      var PRECO = 2.00;
+      var CATEGORIAS = [
+        { nome: "Decoração", icone: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8c1.2 1.6 1.2 3.4 0 5-1.2-1.6-1.2-3.4 0-5Z"/><path d="M21.2 12c-1.6 1.2-3.4 1.2-5 0 1.6-1.2 3.4-1.2 5 0Z"/><path d="M12 21.2c-1.2-1.6-1.2-3.4 0-5 1.2 1.6 1.2 3.4 0 5Z"/><path d="M2.8 12c1.6-1.2 3.4-1.2 5 0-1.6 1.2-3.4 1.2-5 0Z"/></svg>' },
+        { nome: "Balões", icone: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5a5.5 5.5 0 0 1 5.5 5.5c0 3.4-2.9 5.6-5.5 5.6S6.5 11.4 6.5 8A5.5 5.5 0 0 1 12 2.5Z"/><path d="m10.8 13.6 1.2 2 1.2-2"/><path d="M12 15.6c-1.4 1.6 1.4 2.4 0 4"/></svg>' },
+        { nome: "Mesa & Descartáveis", icone: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M5 21v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M5 17c1.5 1.2 3-1 4.5 0s3-1 4.5 0 3-1 5 0"/><path d="M12 13V9"/><path d="M12 5.5a1.6 1.6 0 1 0 0 .01"/></svg>' },
+        { nome: "Adereços", icone: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 17.5 8.2-8.2"/><path d="M16.5 3.5l1 2.3 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1 1-2.3Z"/><path d="M5 3.8l.6 1.4 1.4.6-1.4.6L5 7.8 4.4 6.4 3 5.8l1.4-.6L5 3.8Z"/></svg>' },
+        { nome: "Lembrancinhas", icone: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4"/><path d="M5 12v9h14v-9"/><path d="M12 8v13"/><path d="M12 8a2.8 2.8 0 1 1 2.8-2.8c0 1.8-2.8 2.8-2.8 2.8Zm0 0a2.8 2.8 0 1 0-2.8-2.8C9.2 6.2 12 8 12 8Z"/></svg>' },
+        { nome: "Iluminação", icone: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 18h5"/><path d="M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.5 1 1.2 1 2.1h5c0-.9.3-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>' }
+      ];
+      var PRODUTOS = [
+        { id: "guirlanda", ref: "JE-001", nome: "Guirlanda de Flores Artificiais Pastel", cat: "Decoração", img: "assets/img-03.webp", alt: "Ilustração de guirlanda de flores artificiais em tons pastel com folhas verdes", desc: "Rosas, peônias e folhagem verde sálvia em arco flexível, pronta pra pendurar no painel ou na entrada da festa.", unit: "1 unidade · 1,80 m" },
+        { id: "cogumelo", ref: "JE-002", nome: "Trio de Cogumelos Decorativos", cat: "Decoração", img: "assets/img-04.webp", alt: "Ilustração de três cogumelos decorativos coloridos em tamanhos diferentes", desc: "Cogumelos pintados à mão em três tamanhos — vermelho, rosa e lilás — o toque de conto de fadas do cenário.", unit: "Kit com 3 peças" },
+        { id: "casinha", ref: "JE-003", nome: "Mini Casinha de Fada", cat: "Decoração", img: "assets/img-05.webp", alt: "Ilustração de uma mini casinha de fada de madeira pintada com telhado rosa", desc: "Casinha de madeira pintada à mão, com portinha redonda, janelinhas e florzinhas na base.", unit: "1 unidade · 10 cm" },
+        { id: "arco-baloes", ref: "JE-004", nome: "Kit Arco de Balões Jardim Pastel", cat: "Balões", img: "assets/img-06.webp", alt: "Ilustração de arco de balões em verde sálvia, rosa, lilás e creme", desc: "Balões foscos em verde sálvia, rosa blush, lilás, creme e azul suave, com fita de montagem do arco.", unit: "Kit com 120 balões" },
+        { id: "balao-borboleta", ref: "JE-005", nome: "Balão Metalizado Borboleta", cat: "Balões", img: "assets/img-07.webp", alt: "Ilustração de balão metalizado em formato de borboleta rosa e lilás", desc: "Borboleta metalizada rosa e lilás com fita encaracolada, pra flutuar sobre a mesa do bolo.", unit: "1 unidade · 80 cm" },
+        { id: "kit-mesa", ref: "JE-006", nome: "Kit Festa Jardim Encantado · 50 peças", cat: "Mesa & Descartáveis", img: "assets/img-08.webp", alt: "Ilustração de kit de mesa com pratos, copos, guardanapos e canudos estampados de jardim", desc: "Pratos, copos, guardanapos e canudos com estampa de flores, borboletas e cogumelos, tudo combinando.", unit: "Serve 10 convidados" },
+        { id: "topo-bolo", ref: "JE-007", nome: "Topo de Bolo Casinha de Fada", cat: "Mesa & Descartáveis", img: "assets/img-09.webp", alt: "Ilustração de topo de bolo em formato de casinha de fada com telhado lilás", desc: "Casinha de fada em papel especial com flores e cogumelinho, montada em palitos de madeira.", unit: "1 unidade" },
+        { id: "asas", ref: "JE-008", nome: "Kit Asas de Fada com Varinha", cat: "Adereços", img: "assets/img-10.webp", alt: "Ilustração de asas de fada translúcidas em rosa e lilás com varinha de estrela", desc: "Asas translúcidas com glitter e varinha de estrela com fitas. Tamanho infantil, alças ajustáveis.", unit: "Kit com 2 peças" },
+        { id: "tiara", ref: "JE-009", nome: "Tiara de Flores do Campo", cat: "Adereços", img: "assets/img-11.webp", alt: "Ilustração de tiara de flores do campo em tons pastel com fitas de cetim", desc: "Coroa de flores artificiais em tons pastel com fitas de cetim, pra aniversariante e convidadas.", unit: "1 unidade" },
+        { id: "saquinhos", ref: "JE-010", nome: "Saquinhos de Organza Floral", cat: "Lembrancinhas", img: "assets/img-12.webp", alt: "Ilustração de saquinhos de organza pastel com fitas de cetim e doces dentro", desc: "Saquinhos de organza em rosa, lilás e creme com fecho de cetim, prontos pra montar a lembrancinha.", unit: "Pacote com 10 un." },
+        { id: "varal-luzes", ref: "JE-011", nome: "Varal de Luzes de Fada LED", cat: "Iluminação", img: "assets/img-13.webp", alt: "Ilustração de varal de micro LEDs de luz quente enrolado em fio de cobre", desc: "Fio de cobre com 50 micro LEDs de luz quente, à pilha, pra pendurar no painel, no arco ou nas plantas.", unit: "1 unidade · 5 m" },
+        { id: "lanterna", ref: "JE-012", nome: "Lanterna Rústica com Vela LED", cat: "Iluminação", img: "assets/img-14.webp", alt: "Ilustração de lanterna rústica branca com vela LED acesa e raminho de flores", desc: "Lanterna de metal branco com vela LED de chama tremulante e raminho de flores amarrado no cabo.", unit: "1 unidade · 15 cm" }
+      ];
+
+      var filtro = "Todas";
+      var busca = "";
+      var lista = {}; // id -> quantidade (só na sessão)
+
+      function fmt(v) { return "R$ " + v.toFixed(2).replace(".", ","); }
+      function porId(id) { for (var i = 0; i < PRODUTOS.length; i++) if (PRODUTOS[i].id === id) return PRODUTOS[i]; return null; }
+      function totalItens() { var t = 0; for (var k in lista) t += lista[k]; return t; }
+      function totalValor() { return totalItens() * PRECO; }
+
+      var grid = document.getElementById("grid");
+      var chipsEl = document.getElementById("chips");
+      var catGrid = document.getElementById("catGrid");
+
+      function renderCategorias() {
+        var html = "";
+        CATEGORIAS.forEach(function (c) {
+          var n = PRODUTOS.filter(function (p) { return p.cat === c.nome; }).length;
+          html += '<button type="button" class="cat-tile" data-cat="' + c.nome + '">' +
+            '<span class="ic">' + c.icone + '</span>' +
+            '<strong>' + c.nome + '</strong>' +
+            '<span>' + n + (n === 1 ? " item" : " itens") + '</span></button>';
+        });
+        catGrid.innerHTML = html;
+      }
+
+      function renderChips() {
+        var nomes = ["Todas"].concat(CATEGORIAS.map(function (c) { return c.nome; }));
+        chipsEl.innerHTML = nomes.map(function (n) {
+          return '<button type="button" class="chip" data-chip="' + n + '" aria-pressed="' + (filtro === n) + '">' + n + '</button>';
+        }).join("");
+      }
+
+      function cardHTML(p) {
+        var q = lista[p.id] || 0;
+        var foot;
+        if (q === 0) {
+          foot = '<button type="button" class="add-btn" data-action="add" data-id="' + p.id + '">Adicionar à lista</button>';
+        } else {
+          foot = '<div class="stepper">' +
+            '<button type="button" data-action="dec" data-id="' + p.id + '" aria-label="Diminuir quantidade de ' + p.nome + '">−</button>' +
+            '<span class="qty">' + q + '<small>na lista</small></span>' +
+            '<button type="button" data-action="inc" data-id="' + p.id + '" aria-label="Aumentar quantidade de ' + p.nome + '">+</button></div>';
+        }
+        return '<article class="card">' +
+          '<div class="card-fig"><img src="' + p.img + '" alt="' + p.alt + '" loading="lazy" /><span class="fig-badge">Imagem ilustrativa</span></div>' +
+          '<div class="card-body">' +
+            '<span class="card-cat">' + p.cat + '</span>' +
+            '<h3>' + p.nome + '</h3>' +
+            '<p>' + p.desc + '</p>' +
+            '<span class="unit">' + p.unit + '</span>' +
+            '<div class="card-foot">' +
+              '<div class="price-row"><span class="price">' + fmt(PRECO) + '</span><span class="price-note">preço de apresentação</span><span class="ref">Ref. ' + p.ref + '</span></div>' +
+              foot +
+            '</div>' +
+          '</div></article>';
+      }
+
+      function renderGrid() {
+        var q = busca.trim().toLowerCase();
+        var visiveis = PRODUTOS.filter(function (p) {
+          var okCat = filtro === "Todas" || p.cat === filtro;
+          var okBusca = !q || (p.nome + " " + p.desc + " " + p.cat).toLowerCase().indexOf(q) !== -1;
+          return okCat && okBusca;
+        });
+        if (!visiveis.length) {
+          grid.innerHTML = '<div class="empty"><strong>Nada floresceu por aqui</strong>Nenhum produto combina com essa busca. Tente outro termo ou limpe o filtro de categoria.</div>';
+          return;
+        }
+        grid.innerHTML = visiveis.map(cardHTML).join("");
+      }
+
+      function renderBar() {
+        var n = totalItens();
+        document.getElementById("navCount").textContent = n;
+        document.getElementById("barTotal").textContent = fmt(totalValor());
+        document.getElementById("barCount").textContent = n + (n === 1 ? " item na lista" : " itens na lista");
+        var bar = document.getElementById("bar");
+        bar.classList.toggle("show", n > 0);
+        bar.setAttribute("aria-hidden", n > 0 ? "false" : "true");
+      }
+
+      function renderSheet() {
+        var box = document.getElementById("sheetItems");
+        var ids = Object.keys(lista);
+        if (!ids.length) {
+          box.innerHTML = '<div class="sheet-empty">Sua lista está vazia.<br />Adicione itens do catálogo pra montar o pedido.</div>';
+        } else {
+          box.innerHTML = ids.map(function (id) {
+            var p = porId(id);
+            return '<div class="li">' +
+              '<img src="' + p.img + '" alt="" />' +
+              '<div class="li-info"><strong>' + p.nome + '</strong><span>' + fmt(PRECO) + ' · ' + p.unit + '</span></div>' +
+              '<div class="stepper">' +
+                '<button type="button" data-action="dec" data-id="' + id + '" aria-label="Diminuir quantidade">−</button>' +
+                '<span class="qty">' + lista[id] + '</span>' +
+                '<button type="button" data-action="inc" data-id="' + id + '" aria-label="Aumentar quantidade">+</button>' +
+              '</div></div>';
+          }).join("");
+        }
+        document.getElementById("sheetTotal").textContent = fmt(totalValor());
+      }
+
+      function refresh() { renderGrid(); renderBar(); renderSheet(); }
+
+      function mudarQtd(id, delta) {
+        var q = (lista[id] || 0) + delta;
+        if (q <= 0) delete lista[id]; else lista[id] = q;
+        refresh();
+      }
+
+      document.addEventListener("click", function (e) {
+        var t = e.target.closest("[data-action],[data-chip],[data-cat]");
+        if (!t) return;
+        if (t.hasAttribute("data-chip")) {
+          filtro = t.getAttribute("data-chip");
+          renderChips(); renderGrid();
+        } else if (t.hasAttribute("data-cat")) {
+          filtro = t.getAttribute("data-cat");
+          renderChips(); renderGrid();
+          document.getElementById("produtos").scrollIntoView({ behavior: "smooth" });
+        } else {
+          var a = t.getAttribute("data-action"), id = t.getAttribute("data-id");
+          if (a === "add" || a === "inc") mudarQtd(id, 1);
+          if (a === "dec") mudarQtd(id, -1);
+        }
+      });
+
+      document.getElementById("searchInput").addEventListener("input", function (e) {
+        busca = e.target.value;
+        renderGrid();
+      });
+
+      var toastTimer = null;
+      function toast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2600);
+      }
+
+      function textoPedido() {
+        var linhas = ["Meu pedido — Jardim Encantado Catálogo", ""];
+        Object.keys(lista).forEach(function (id) {
+          var p = porId(id);
+          linhas.push("• " + p.nome + " (" + p.ref + ") — " + lista[id] + " un. — " + fmt(PRECO * lista[id]));
+        });
+        linhas.push("", "Total estimado: " + fmt(totalValor()));
+        return linhas.join("\n");
+      }
+
+      function copiarLista() {
+        if (!totalItens()) { toast("Sua lista está vazia — adicione um item primeiro."); return; }
+        var texto = textoPedido();
+        function ok() { toast("Pedido copiado! É só colar e enviar pra loja."); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = texto; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); }
+          catch (err) { toast("Não deu pra copiar automaticamente."); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(texto).then(ok, fallback);
+        } else { fallback(); }
+      }
+
+      var overlay = document.getElementById("overlay");
+      var sheet = document.getElementById("sheet");
+      function abrirLista() { renderSheet(); overlay.classList.add("open"); sheet.classList.add("open"); }
+      function fecharLista() { overlay.classList.remove("open"); sheet.classList.remove("open"); }
+
+      document.getElementById("navListBtn").addEventListener("click", abrirLista);
+      document.getElementById("barOpen").addEventListener("click", abrirLista);
+      document.getElementById("sheetClose").addEventListener("click", fecharLista);
+      overlay.addEventListener("click", fecharLista);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") fecharLista(); });
+      document.getElementById("barCopy").addEventListener("click", copiarLista);
+      document.getElementById("sheetCopy").addEventListener("click", copiarLista);
+      document.getElementById("sheetClear").addEventListener("click", function () {
+        lista = {}; refresh(); toast("Lista esvaziada.");
+      });
+
+      renderCategorias();
+      renderChips();
+      refresh();
+    </script>
+  </body>
+</html>
