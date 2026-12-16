@@ -189,12 +189,10 @@
       .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
       .price { font-family: "Playfair Display", Georgia, serif; font-size: 1.55rem; font-weight: 700; color: var(--leaf-deep); }
       .price-note { font-size: .74rem; color: var(--muted); font-weight: 700; }
-      .ref { font-size: .72rem; color: var(--muted); font-weight: 700; margin-left: auto; }
       @media (max-width: 560px) {
         .price { font-size: 1.32rem; white-space: nowrap; }
         .price-row { flex-wrap: wrap; row-gap: 2px; }
         .price-note { display: none; }
-        .ref { margin-left: 0; flex-basis: 100%; }
         .card-body { padding: 12px 13px 14px; }
       }
       .add-btn {
@@ -594,18 +592,18 @@
         { nome: "Iluminação", icone: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 18h5"/><path d="M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.5 1 1.2 1 2.1h5c0-.9.3-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>' }
       ];
       var PRODUTOS = [
-        { id: "guirlanda", ref: "JE-001", nome: "Guirlanda de Flores Artificiais Pastel", cat: "Decoração", img: "assets/img-03.webp", alt: "Ilustração de guirlanda de flores artificiais em tons pastel com folhas verdes", desc: "Rosas, peônias e folhagem verde sálvia em arco flexível, pronta pra pendurar no painel ou na entrada da festa.", unit: "1 unidade · 1,80 m" },
-        { id: "cogumelo", ref: "JE-002", nome: "Trio de Cogumelos Decorativos", cat: "Decoração", img: "assets/img-04.webp", alt: "Ilustração de três cogumelos decorativos coloridos em tamanhos diferentes", desc: "Cogumelos pintados à mão em três tamanhos — vermelho, rosa e lilás — o toque de conto de fadas do cenário.", unit: "Kit com 3 peças" },
-        { id: "casinha", ref: "JE-003", nome: "Mini Casinha de Fada", cat: "Decoração", img: "assets/img-05.webp", alt: "Ilustração de uma mini casinha de fada de madeira pintada com telhado rosa", desc: "Casinha de madeira pintada à mão, com portinha redonda, janelinhas e florzinhas na base.", unit: "1 unidade · 10 cm" },
-        { id: "arco-baloes", ref: "JE-004", nome: "Kit Arco de Balões Jardim Pastel", cat: "Balões", img: "assets/img-06.webp", alt: "Ilustração de arco de balões em verde sálvia, rosa, lilás e creme", desc: "Balões foscos em verde sálvia, rosa blush, lilás, creme e azul suave, com fita de montagem do arco.", unit: "Kit com 120 balões" },
-        { id: "balao-borboleta", ref: "JE-005", nome: "Balão Metalizado Borboleta", cat: "Balões", img: "assets/img-07.webp", alt: "Ilustração de balão metalizado em formato de borboleta rosa e lilás", desc: "Borboleta metalizada rosa e lilás com fita encaracolada, pra flutuar sobre a mesa do bolo.", unit: "1 unidade · 80 cm" },
-        { id: "kit-mesa", ref: "JE-006", nome: "Kit Festa Jardim Encantado · 50 peças", cat: "Mesa & Descartáveis", img: "assets/img-08.webp", alt: "Ilustração de kit de mesa com pratos, copos, guardanapos e canudos estampados de jardim", desc: "Pratos, copos, guardanapos e canudos com estampa de flores, borboletas e cogumelos, tudo combinando.", unit: "Serve 10 convidados" },
-        { id: "topo-bolo", ref: "JE-007", nome: "Topo de Bolo Casinha de Fada", cat: "Mesa & Descartáveis", img: "assets/img-09.webp", alt: "Ilustração de topo de bolo em formato de casinha de fada com telhado lilás", desc: "Casinha de fada em papel especial com flores e cogumelinho, montada em palitos de madeira.", unit: "1 unidade" },
-        { id: "asas", ref: "JE-008", nome: "Kit Asas de Fada com Varinha", cat: "Adereços", img: "assets/img-10.webp", alt: "Ilustração de asas de fada translúcidas em rosa e lilás com varinha de estrela", desc: "Asas translúcidas com glitter e varinha de estrela com fitas. Tamanho infantil, alças ajustáveis.", unit: "Kit com 2 peças" },
-        { id: "tiara", ref: "JE-009", nome: "Tiara de Flores do Campo", cat: "Adereços", img: "assets/img-11.webp", alt: "Ilustração de tiara de flores do campo em tons pastel com fitas de cetim", desc: "Coroa de flores artificiais em tons pastel com fitas de cetim, pra aniversariante e convidadas.", unit: "1 unidade" },
-        { id: "saquinhos", ref: "JE-010", nome: "Saquinhos de Organza Floral", cat: "Lembrancinhas", img: "assets/img-12.webp", alt: "Ilustração de saquinhos de organza pastel com fitas de cetim e doces dentro", desc: "Saquinhos de organza em rosa, lilás e creme com fecho de cetim, prontos pra montar a lembrancinha.", unit: "Pacote com 10 un." },
-        { id: "varal-luzes", ref: "JE-011", nome: "Varal de Luzes de Fada LED", cat: "Iluminação", img: "assets/img-13.webp", alt: "Ilustração de varal de micro LEDs de luz quente enrolado em fio de cobre", desc: "Fio de cobre com 50 micro LEDs de luz quente, à pilha, pra pendurar no painel, no arco ou nas plantas.", unit: "1 unidade · 5 m" },
-        { id: "lanterna", ref: "JE-012", nome: "Lanterna Rústica com Vela LED", cat: "Iluminação", img: "assets/img-14.webp", alt: "Ilustração de lanterna rústica branca com vela LED acesa e raminho de flores", desc: "Lanterna de metal branco com vela LED de chama tremulante e raminho de flores amarrado no cabo.", unit: "1 unidade · 15 cm" }
+        { id: "guirlanda", nome: "Guirlanda de Flores Artificiais Pastel", cat: "Decoração", img: "assets/img-03.webp", alt: "Ilustração de guirlanda de flores artificiais em tons pastel com folhas verdes", desc: "Rosas, peônias e folhagem verde sálvia em arco flexível, pronta pra pendurar no painel ou na entrada da festa.", unit: "1 unidade · 1,80 m" },
+        { id: "cogumelo", nome: "Trio de Cogumelos Decorativos", cat: "Decoração", img: "assets/img-04.webp", alt: "Ilustração de três cogumelos decorativos coloridos em tamanhos diferentes", desc: "Cogumelos pintados à mão em três tamanhos — vermelho, rosa e lilás — o toque de conto de fadas do cenário.", unit: "Kit com 3 peças" },
+        { id: "casinha", nome: "Mini Casinha de Fada", cat: "Decoração", img: "assets/img-05.webp", alt: "Ilustração de uma mini casinha de fada de madeira pintada com telhado rosa", desc: "Casinha de madeira pintada à mão, com portinha redonda, janelinhas e florzinhas na base.", unit: "1 unidade · 10 cm" },
+        { id: "arco-baloes", nome: "Kit Arco de Balões Jardim Pastel", cat: "Balões", img: "assets/img-06.webp", alt: "Ilustração de arco de balões em verde sálvia, rosa, lilás e creme", desc: "Balões foscos em verde sálvia, rosa blush, lilás, creme e azul suave, com fita de montagem do arco.", unit: "Kit com 120 balões" },
+        { id: "balao-borboleta", nome: "Balão Metalizado Borboleta", cat: "Balões", img: "assets/img-07.webp", alt: "Ilustração de balão metalizado em formato de borboleta rosa e lilás", desc: "Borboleta metalizada rosa e lilás com fita encaracolada, pra flutuar sobre a mesa do bolo.", unit: "1 unidade · 80 cm" },
+        { id: "kit-mesa", nome: "Kit Festa Jardim Encantado · 50 peças", cat: "Mesa & Descartáveis", img: "assets/img-08.webp", alt: "Ilustração de kit de mesa com pratos, copos, guardanapos e canudos estampados de jardim", desc: "Pratos, copos, guardanapos e canudos com estampa de flores, borboletas e cogumelos, tudo combinando.", unit: "Serve 10 convidados" },
+        { id: "topo-bolo", nome: "Topo de Bolo Casinha de Fada", cat: "Mesa & Descartáveis", img: "assets/img-09.webp", alt: "Ilustração de topo de bolo em formato de casinha de fada com telhado lilás", desc: "Casinha de fada em papel especial com flores e cogumelinho, montada em palitos de madeira.", unit: "1 unidade" },
+        { id: "asas", nome: "Kit Asas de Fada com Varinha", cat: "Adereços", img: "assets/img-10.webp", alt: "Ilustração de asas de fada translúcidas em rosa e lilás com varinha de estrela", desc: "Asas translúcidas com glitter e varinha de estrela com fitas. Tamanho infantil, alças ajustáveis.", unit: "Kit com 2 peças" },
+        { id: "tiara", nome: "Tiara de Flores do Campo", cat: "Adereços", img: "assets/img-11.webp", alt: "Ilustração de tiara de flores do campo em tons pastel com fitas de cetim", desc: "Coroa de flores artificiais em tons pastel com fitas de cetim, pra aniversariante e convidadas.", unit: "1 unidade" },
+        { id: "saquinhos", nome: "Saquinhos de Organza Floral", cat: "Lembrancinhas", img: "assets/img-12.webp", alt: "Ilustração de saquinhos de organza pastel com fitas de cetim e doces dentro", desc: "Saquinhos de organza em rosa, lilás e creme com fecho de cetim, prontos pra montar a lembrancinha.", unit: "Pacote com 10 un." },
+        { id: "varal-luzes", nome: "Varal de Luzes de Fada LED", cat: "Iluminação", img: "assets/img-13.webp", alt: "Ilustração de varal de micro LEDs de luz quente enrolado em fio de cobre", desc: "Fio de cobre com 50 micro LEDs de luz quente, à pilha, pra pendurar no painel, no arco ou nas plantas.", unit: "1 unidade · 5 m" },
+        { id: "lanterna", nome: "Lanterna Rústica com Vela LED", cat: "Iluminação", img: "assets/img-14.webp", alt: "Ilustração de lanterna rústica branca com vela LED acesa e raminho de flores", desc: "Lanterna de metal branco com vela LED de chama tremulante e raminho de flores amarrado no cabo.", unit: "1 unidade · 15 cm" }
       ];
 
       var filtro = "Todas";
@@ -753,7 +751,7 @@
         var linhas = ["Meu pedido — Jardim Encantado Catálogo", ""];
         Object.keys(lista).forEach(function (id) {
           var p = porId(id);
-          linhas.push("• " + p.nome + " (" + p.ref + ") — " + lista[id] + " un. — " + fmt(PRECO * lista[id]));
+          linhas.push("• " + p.nome + " — " + lista[id] + " un. — " + fmt(PRECO * lista[id]));
         });
         linhas.push("", "Total estimado: " + fmt(totalValor()));
         return linhas.join("\n");
