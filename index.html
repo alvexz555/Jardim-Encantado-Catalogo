@@ -698,7 +698,7 @@
             var p = porId(id);
             return '<div class="li">' +
               '<img src="' + p.img + '" alt="" />' +
-              '<div class="li-info"><strong>' + p.nome + '</strong><span>' + p.unit + ' · quantidade de referência</span></div>' +
+              '<div class="li-info"><strong>' + p.nome + '</strong><span>' + p.unit + ' · quantidade de referência<br>' + fmt(p.preco) + ' cada · subtotal ' + fmt(p.preco * lista[id]) + '</span></div>' +
               '<div class="stepper">' +
                 '<button type="button" data-action="dec" data-id="' + id + '" aria-label="Diminuir quantidade">−</button>' +
                 '<span class="qty">' + lista[id] + '</span>' +
